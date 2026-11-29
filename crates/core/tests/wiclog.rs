@@ -38,10 +38,11 @@ fn learn_trial_zeroes_counters_and_estimates_divider() {
     let (m, warnings) = wiclog::learn(&make_log(TRIAL, [11, 22], b"Testkey1", "XP-9999"), None, TRIAL_PERCENT, &builtin()).unwrap();
     assert_eq!(m.name, "XP-9999");
     assert_eq!(m.raw_waste_reset, vec![(20, 0), (21, 0), (22, 0), (23, 0), (24, 0), (25, 0), (59, 0), (60, 94), (61, 94)]);
+    // os endereços são os da WF-7525 (o log de exemplo é de uma): contadores dela,
+    // com o divisor recalculado pelo trial porque as chaves são outras
     let main = m.main_waste.unwrap();
-    assert_eq!(main.oids, vec![20, 21]);
+    assert_eq!(main.oids, vec![20, 21, 59]);
     assert_eq!(main.divider, (0x3D68 as f64 / 80.0 * 100.0).round() / 100.0);
-    assert_eq!(m.borderless_waste.unwrap().oids, vec![22, 23]);
     assert!(warnings.iter().any(|w| w.contains("0x100")));
 }
 
@@ -50,8 +51,11 @@ fn same_keys_copy_model_other_keys_estimate() {
     let l3150 = by_name("L3150", &builtin()).unwrap().clone();
     let writes: Vec<(u16, u8)> = l3150.raw_waste_reset.iter().map(|(a, v)| (*a, if *v == 94 { 94 } else { 7 })).collect();
     let (m, w) = wiclog::learn(&make_log(&writes, [151, 7], b"Maribaya", "L3110"), None, 80.0, &builtin()).unwrap();
-    assert_eq!(m.main_waste, l3150.main_waste);
-    assert!(w.iter().any(|x| x.contains("L3150")));
+    // vários modelos têm as mesmas chaves e endereços; vale um deles
+    let main = m.main_waste.unwrap();
+    assert_eq!(main.oids, l3150.main_waste.clone().unwrap().oids);
+    assert!((main.divider - l3150.main_waste.clone().unwrap().divider).abs() < 0.05);
+    assert!(w.iter().any(|x| x.contains("mesmas chaves")));
     let mut writes: Vec<(u16, u8)> = l3150.raw_waste_reset.iter().map(|(a, v)| (*a, if *v == 94 { 94 } else { 0 })).collect();
     writes.extend([(48, 0x40), (49, 0x1F)]);
     let (m, _) = wiclog::learn(&make_log(&writes, [1, 2], b"Otherkey", "L9999"), None, 80.0, &builtin()).unwrap();

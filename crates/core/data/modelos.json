@@ -1,0 +1,1821 @@
+{
+ "type": "ecoreset-modelos-oficiais",
+ "revisao": 1,
+ "fonte": "Tabela pública do epson_print_conf (Ircama) + modelos conferidos pelo EcoReset em impressoras reais.",
+ "modelos": {
+  "ET-2400": {
+   "aliases": [
+    "ET-2401",
+    "ET-2403",
+    "ET-2405"
+   ],
+   "read_key": [
+    74,
+    54
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "third_waste": {
+    "oids": [
+     252,
+     253,
+     254
+    ],
+    "divider": 13.0
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 94
+   }
+  },
+  "ET-2500": {
+   "aliases": [],
+   "read_key": [
+    68,
+    1
+   ],
+   "write_key": "Gerbera*",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.07
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "ET-2550": {
+   "aliases": [],
+   "read_key": [
+    68,
+    1
+   ],
+   "write_key": "Gazania*",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.06
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "ET-2600": {
+   "aliases": [
+    "ET-2650",
+    "L395"
+   ],
+   "read_key": [
+    16,
+    8
+   ],
+   "write_key": "Sinabung",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.06
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "ET-2700": {
+   "aliases": [
+    "ET-2701",
+    "ET-2703",
+    "ET-2705"
+   ],
+   "read_key": [
+    73,
+    8
+   ],
+   "write_key": "Arantifo",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 109.13
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 16.31
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "ET-2720": {
+   "aliases": [
+    "ET-2714",
+    "ET-2721",
+    "ET-2723",
+    "ET-2725"
+   ],
+   "read_key": [
+    151,
+    7
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.45
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.15
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "ET-2750": {
+   "aliases": [
+    "ET-2751",
+    "ET-2756",
+    "ET-2760"
+   ],
+   "read_key": [
+    73,
+    8
+   ],
+   "write_key": "Arantifo",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 109.13
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 16.31
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "ET-2800": {
+   "aliases": [
+    "ET-2801",
+    "ET-2803",
+    "ET-2805"
+   ],
+   "read_key": [
+    74,
+    54
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "third_waste": {
+    "oids": [
+     252,
+     253,
+     254
+    ],
+    "divider": 13.0
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 94
+   }
+  },
+  "ET-2812": {
+   "aliases": [
+    "ET-2814",
+    "ET-2816",
+    "ET-2818",
+    "ET-2810",
+    "ET-2811",
+    "ET-2813",
+    "ET-2815",
+    "L3250",
+    "L3251",
+    "L3256"
+   ],
+   "read_key": [
+    74,
+    54
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "third_waste": {
+    "oids": [
+     252,
+     253,
+     254
+    ],
+    "divider": 13.0
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 94
+   },
+   "waste_reset_commit": {
+    "256": 254
+   },
+   "may_be_locked": true,
+   "nota": "Conferido numa L3250 real pelo cabo USB e pelo log do WICReset (firmware XF26P8)."
+  },
+  "ET-4700": {
+   "aliases": [],
+   "read_key": [
+    151,
+    7
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "ET-4800": {
+   "aliases": [],
+   "read_key": [
+    74,
+    54
+   ],
+   "write_key": "Maribaya",
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "third_waste": {
+    "oids": [
+     252,
+     253,
+     254
+    ],
+    "divider": 13.0
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 94
+   }
+  },
+  "L3060": {
+   "aliases": [],
+   "read_key": [
+    149,
+    3
+   ],
+   "write_key": "Maninjau",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.07
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 24.2
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94
+   }
+  },
+  "L3150": {
+   "aliases": [
+    "L3151",
+    "L3160",
+    "L3166",
+    "L3168"
+   ],
+   "read_key": [
+    151,
+    7
+   ],
+   "write_key": "Maribaya",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 63.46
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 34.16
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "L355": {
+   "aliases": [],
+   "read_key": [
+    65,
+    9
+   ],
+   "write_key": "Wakatobi",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 65.0
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "L365": {
+   "aliases": [],
+   "read_key": [
+    130,
+    2
+   ],
+   "write_key": "Gerbera*",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25
+    ],
+    "divider": 62.07
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "L366": {
+   "aliases": [],
+   "read_key": [
+    130,
+    2
+   ],
+   "write_key": "Gerbera*",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.0625
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 24.2
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "28": 0,
+    "29": 0,
+    "49": 0,
+    "46": 94,
+    "47": 94
+   }
+  },
+  "L386": {
+   "aliases": [],
+   "read_key": [
+    16,
+    8
+   ],
+   "write_key": "Sinabung",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.07
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 24.2
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "L405": {
+   "aliases": [],
+   "read_key": [
+    149,
+    3
+   ],
+   "write_key": "Maninjau",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 62.07
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94
+   }
+  },
+  "L4160": {
+   "aliases": [
+    "L4150",
+    "L4152",
+    "L4154",
+    "L4156",
+    "L4158",
+    "L4162",
+    "L4164",
+    "L4166",
+    "L4168"
+   ],
+   "read_key": [
+    73,
+    8
+   ],
+   "write_key": "Arantifo",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 109.13
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 16.31
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0
+   }
+  },
+  "L4260": {
+   "aliases": [
+    "L4266",
+    "L4268"
+   ],
+   "read_key": [
+    74,
+    54
+   ],
+   "write_key": "Arantifo",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     48,
+     49,
+     47
+    ],
+    "divider": 109.13
+   },
+   "borderless_waste": {
+    "oids": [
+     50,
+     51,
+     47
+    ],
+    "divider": 16.31
+   },
+   "third_waste": {
+    "oids": [
+     252,
+     253,
+     254
+    ],
+    "divider": 13.0
+   },
+   "raw_waste_reset": {
+    "48": 0,
+    "49": 0,
+    "47": 0,
+    "52": 0,
+    "53": 0,
+    "54": 94,
+    "50": 0,
+    "51": 0,
+    "55": 94,
+    "28": 0,
+    "252": 0,
+    "253": 0,
+    "254": 0,
+    "255": 94
+   },
+   "waste_reset_commit": {
+    "256": 254
+   },
+   "may_be_locked": true,
+   "nota": "Conferido numa L4260 real pelo cabo USB (nov/2026): chaves pela busca, reset testado. Divisores do sem margem e do terceiro contador estimados."
+  },
+  "R2000": {
+   "aliases": [],
+   "read_key": [
+    1,
+    0
+   ],
+   "write_key": "Yutamori",
+   "serial_number": [
+    466,
+    476
+   ],
+   "main_waste": {
+    "oids": [
+     87,
+     88
+    ],
+    "divider": 215.0
+   },
+   "borderless_waste": {
+    "oids": [
+     89,
+     90
+    ],
+    "divider": 70.3
+   },
+   "raw_waste_reset": {
+    "83": 0,
+    "84": 0,
+    "85": 0,
+    "86": 0,
+    "87": 0,
+    "88": 0,
+    "89": 0,
+    "90": 0,
+    "58": 0,
+    "59": 0
+   }
+  },
+  "Stylus Photo PX720WD": {
+   "aliases": [
+    "TX720WD",
+    "Artisan 720",
+    "PX720WD"
+   ],
+   "read_key": [
+    54,
+    6
+   ],
+   "write_key": "IhroroQU",
+   "serial_number": [
+    231,
+    241
+   ],
+   "main_waste": {
+    "oids": [
+     14,
+     15
+    ],
+    "divider": 79.23
+   },
+   "borderless_waste": {
+    "oids": [
+     16,
+     17
+    ],
+    "divider": 122.84
+   },
+   "raw_waste_reset": {
+    "8": 0,
+    "9": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0
+   }
+  },
+  "Stylus Photo PX730WD": {
+   "aliases": [
+    "TX730WD",
+    "PX730WD",
+    "Stylus Photo PX730",
+    "Artisan 730"
+   ],
+   "read_key": [
+    119,
+    8
+   ],
+   "write_key": "Cattleya",
+   "serial_number": [
+    231,
+    241
+   ],
+   "main_waste": {
+    "oids": [
+     14,
+     15,
+     60
+    ],
+    "divider": 81.82
+   },
+   "borderless_waste": {
+    "oids": [
+     16,
+     17,
+     60
+    ],
+    "divider": 122.88
+   },
+   "raw_waste_reset": {
+    "8": 0,
+    "9": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "60": 0,
+    "61": 94,
+    "62": 94
+   }
+  },
+  "WF-7525": {
+   "aliases": [
+    "WF-7515"
+   ],
+   "read_key": [
+    101,
+    0
+   ],
+   "write_key": "Sasanqua",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     20,
+     21,
+     59
+    ],
+    "divider": 196.5
+   },
+   "borderless_waste": {
+    "oids": [
+     22,
+     23,
+     59
+    ],
+    "divider": 52.05
+   },
+   "raw_waste_reset": {
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "59": 0,
+    "60": 94,
+    "61": 94
+   }
+  },
+  "XP-205": {
+   "aliases": [
+    "XP-200",
+    "XP-207"
+   ],
+   "read_key": [
+    25,
+    7
+   ],
+   "write_key": "Wakatobi",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 73.5
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 34.34
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-2150": {
+   "aliases": [
+    "XP-2100",
+    "XP-2151",
+    "XP-2155"
+   ],
+   "read_key": [
+    80,
+    9
+   ],
+   "write_key": "Bidadari",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     337,
+     338,
+     336
+    ],
+    "divider": 69.0
+   },
+   "borderless_waste": {
+    "oids": [
+     339,
+     340,
+     336
+    ],
+    "divider": 30.49
+   },
+   "raw_waste_reset": {
+    "336": 0,
+    "337": 0,
+    "338": 0,
+    "339": 0,
+    "340": 0,
+    "341": 0,
+    "343": 94,
+    "342": 0,
+    "344": 94,
+    "28": 0
+   }
+  },
+  "XP-2200": {
+   "aliases": [
+    "XP-2205"
+   ],
+   "read_key": [
+    75,
+    54
+   ],
+   "write_key": "Kenjeran",
+   "serial_number": [
+    1604,
+    1614
+   ],
+   "main_waste": {
+    "oids": [
+     337,
+     338,
+     336
+    ],
+    "divider": 69.0
+   },
+   "borderless_waste": {
+    "oids": [
+     339,
+     340,
+     336
+    ],
+    "divider": 30.49
+   },
+   "raw_waste_reset": {
+    "336": 0,
+    "337": 0,
+    "338": 0,
+    "339": 0,
+    "340": 0,
+    "341": 0,
+    "343": 94,
+    "342": 0,
+    "344": 94,
+    "28": 0
+   }
+  },
+  "XP-315": {
+   "aliases": [
+    "XP-312",
+    "XP-313"
+   ],
+   "read_key": [
+    129,
+    8
+   ],
+   "write_key": "Wakatobi",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25
+    ],
+    "divider": 69.0
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27
+    ],
+    "divider": 32.53
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-320": {
+   "aliases": [],
+   "read_key": [
+    85,
+    5
+   ],
+   "write_key": "Muscari.",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25
+    ],
+    "divider": 69.0
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27
+    ],
+    "divider": 32.53
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-342": {
+   "aliases": [
+    "XP-343",
+    "XP-345"
+   ],
+   "read_key": [
+    1,
+    5
+   ],
+   "write_key": "Suramadu",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 39.9
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 32.55
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-422": {
+   "aliases": [
+    "XP-423",
+    "XP-425",
+    "XP-225"
+   ],
+   "read_key": [
+    85,
+    5
+   ],
+   "write_key": "Muscari.",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 196.5
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 52.05
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0,
+    "29": 0,
+    "30": 0,
+    "34": 0,
+    "46": 94,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-432": {
+   "aliases": [
+    "XP-235",
+    "XP-433",
+    "XP-435"
+   ],
+   "read_key": [
+    133,
+    5
+   ],
+   "write_key": "Polyxena",
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 39.9
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 32.55
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-452": {
+   "aliases": [
+    "XP-455"
+   ],
+   "read_key": [
+    49,
+    6
+   ],
+   "write_key": "Suramadu",
+   "serial_number": [
+    192,
+    202
+   ],
+   "main_waste": {
+    "oids": [
+     24,
+     25,
+     30
+    ],
+    "divider": 39.9
+   },
+   "borderless_waste": {
+    "oids": [
+     26,
+     27,
+     34
+    ],
+    "divider": 32.55
+   },
+   "raw_waste_reset": {
+    "24": 0,
+    "25": 0,
+    "30": 0,
+    "28": 0,
+    "29": 0,
+    "46": 94,
+    "26": 0,
+    "27": 0,
+    "34": 0,
+    "47": 94,
+    "49": 0
+   }
+  },
+  "XP-540": {
+   "aliases": [],
+   "read_key": [
+    20,
+    4
+   ],
+   "write_key": "Firmiana",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 48.06
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 20.82
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-610": {
+   "aliases": [
+    "XP-611",
+    "XP-615",
+    "XP-510",
+    "XP-55"
+   ],
+   "read_key": [
+    121,
+    4
+   ],
+   "write_key": "Gossypiu",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 29.03
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-620": {
+   "aliases": [
+    "XP-621",
+    "XP-625"
+   ],
+   "read_key": [
+    87,
+    5
+   ],
+   "write_key": "Althaea.",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 33.7
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-700": {
+   "aliases": [
+    "XP-701",
+    "XP-702"
+   ],
+   "read_key": [
+    40,
+    0
+   ],
+   "write_key": "Hibiscus",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 29.03
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-7100": {
+   "aliases": [],
+   "read_key": [
+    40,
+    5
+   ],
+   "write_key": "Leucojum",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 33.7
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-760": {
+   "aliases": [],
+   "read_key": [
+    87,
+    5
+   ],
+   "write_key": "Althaea.",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 33.7
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-820": {
+   "aliases": [
+    "XP-821"
+   ],
+   "read_key": [
+    87,
+    5
+   ],
+   "write_key": "Althaea.",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 33.7
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-830": {
+   "aliases": [],
+   "read_key": [
+    40,
+    9
+   ],
+   "write_key": "Irisgarm",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 33.7
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-850": {
+   "aliases": [],
+   "read_key": [
+    40,
+    0
+   ],
+   "write_key": "Hibiscus",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 84.5
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 29.03
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "20": 0,
+    "21": 0,
+    "18": 0,
+    "19": 0,
+    "53": 94,
+    "493": 0
+   }
+  },
+  "XP-960": {
+   "aliases": [],
+   "read_key": [
+    40,
+    9
+   ],
+   "write_key": "Irisgarm",
+   "serial_number": [
+    216,
+    226
+   ],
+   "main_waste": {
+    "oids": [
+     16,
+     17,
+     6
+    ],
+    "divider": 93.85
+   },
+   "borderless_waste": {
+    "oids": [
+     18,
+     19,
+     6
+    ],
+    "divider": 29.77
+   },
+   "raw_waste_reset": {
+    "16": 0,
+    "17": 0,
+    "6": 0,
+    "52": 94,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "53": 94,
+    "493": 0
+   }
+  }
+ }
+}

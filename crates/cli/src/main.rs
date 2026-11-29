@@ -113,6 +113,10 @@ enum Cmd {
         #[arg(long)]
         save: bool,
     },
+    /// Baixa a lista oficial de modelos mais nova (GitHub)
+    UpdateModels,
+    /// Lista os modelos conhecidos
+    Models,
     /// Banco de modelos aprendidos
     Library {
         /// Usa esta pasta (ex.: uma pasta do Google Drive)
@@ -361,6 +365,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 sync = true;
             }
             if sync {
+                match server::update_catalog() {
+                    Ok((rev, total, _)) => println!("Lista de modelos: revisão {rev}, {total} modelos."),
+                    Err(e) => println!("Lista de modelos não atualizada: {e}"),
+                }
                 let (sent, total, new) = server::sync()?;
                 let new = if new.is_empty() { "nenhum".into() } else { new.join(", ") };
                 println!("Atualizado: {sent} enviado(s), {total} no servidor, novos: {new}");
@@ -386,6 +394,18 @@ fn run(cli: Cli) -> Result<ExitCode> {
             if learned.is_empty() {
                 println!("  nenhum modelo aprendido ainda");
             }
+        }
+        Cmd::UpdateModels => {
+            let (rev, total, new) = server::update_catalog()?;
+            let new = if new.is_empty() { "nenhum".into() } else { new.join(", ") };
+            println!("Lista de modelos: revisão {rev}, {total} modelos. Novos: {new}");
+        }
+        Cmd::Models => {
+            for m in &models {
+                let extra = if m.aliases.is_empty() { String::new() } else { format!(" ({})", m.aliases.join(", ")) };
+                println!("{}{extra}", m.name);
+            }
+            println!("\n{} modelos, revisão {} da lista.", models.len(), ecoreset_core::models::catalog_revision());
         }
         Cmd::Detect { host } => {
             let mut p = connect(host, cli.timeout)?;

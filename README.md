@@ -32,6 +32,23 @@ códigos da Canon, do manual oficial da G2060 series.
 
 **Consulta de códigos:** `1726`, `5B00`, `0x10` ou uma palavra (`papel`).
 
+## Modelos
+
+O EcoReset conhece **43 modelos Epson (114 nomes, contando os apelidos)**: L355,
+L365, L386, L3060, L3150, L3250, L4160, L4260, ET-2400 a ET-4800, XP-205 a XP-960,
+WF-7525 e outros. A lista fica em `crates/core/data/modelos.json` e vem dentro do
+programa; o **Atualizar** baixa a versão mais nova do GitHub, então um modelo
+incluído na lista aparece em todas as máquinas sem instalar outra versão.
+
+Os dados vêm da tabela pública do
+[epson_print_conf](https://github.com/Ircama/epson_print_conf) (Ircama), mais os
+modelos conferidos pelo EcoReset em impressoras reais (L3250/ET-2812 e L4260),
+marcados com uma nota. Para incluir um modelo: edite `modelos.json`, aumente a
+`revisao` e faça push.
+
+    ecoreset-cli models          # lista os modelos
+    ecoreset-cli update-models   # baixa a lista mais nova
+
 ## Modelos aprendidos (log do WICReset)
 
 Faça um reset no WICReset (o `trial` gratuito, que deixa a almofada em 80%,

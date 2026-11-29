@@ -42,6 +42,8 @@ pub struct Model {
     pub waste_reset_commit: Vec<(u16, u8)>,
     pub may_be_locked: bool,
     pub learned: Option<Learned>,
+    /// De onde vieram os dados ou o que foi conferido.
+    pub note: String,
 }
 
 impl Model {
@@ -91,6 +93,9 @@ impl Model {
         }
         if self.may_be_locked {
             m.insert("may_be_locked".into(), json!(true));
+        }
+        if !self.note.is_empty() {
+            m.insert("nota".into(), json!(self.note));
         }
         if let Some(l) = &self.learned {
             m.insert("learned_from".into(), json!(l.from));
@@ -145,6 +150,7 @@ impl Model {
             waste_reset_commit: pairs_from(&v["waste_reset_commit"]).unwrap_or_default(),
             may_be_locked: v["may_be_locked"].as_bool().unwrap_or(false),
             learned,
+            note: v["nota"].as_str().unwrap_or_default().into(),
         })
     }
 }
@@ -168,8 +174,45 @@ fn pairs_from(v: &Value) -> Option<Vec<(u16, u8)>> {
         .collect()
 }
 
+/// Lista de modelos que vem dentro do programa (crates/core/data/modelos.json).
+pub const EMBEDDED: &str = include_str!("../data/modelos.json");
+
+/// Onde fica a lista mais nova: o app baixa no Atualizar, sem precisar de versão nova.
+pub const CATALOG_URL: &str = "https://raw.githubusercontent.com/ilmar-coder/mywic/main/crates/core/data/modelos.json";
+
+/// Modelos de um arquivo da lista (os inválidos são pulados) e o número da revisão.
+pub fn parse_catalog(text: &str) -> Result<(u64, Vec<Model>)> {
+    let data: Value = serde_json::from_str(text)?;
+    let entries = data["modelos"].as_object().ok_or_else(|| Error::new("lista de modelos inválida"))?;
+    let models: Vec<Model> = entries.iter().filter_map(|(n, v)| Model::from_json(n, v).ok()).collect();
+    if models.is_empty() {
+        return Err(Error::new("lista de modelos vazia"));
+    }
+    Ok((data["revisao"].as_u64().unwrap_or(0), models))
+}
+
+/// A lista em uso: a baixada (se for mais nova que a do programa) ou a embutida.
 pub fn builtin() -> Vec<Model> {
-    crate::models_data::builtin()
+    let (rev, embedded) = parse_catalog(EMBEDDED).expect("lista de modelos embutida");
+    if let Ok(text) = std::fs::read_to_string(crate::library::catalog_path()) {
+        if let Ok((cached_rev, cached)) = parse_catalog(&text) {
+            if cached_rev > rev {
+                return cached;
+            }
+        }
+    }
+    embedded
+}
+
+/// Revisão da lista em uso.
+pub fn catalog_revision() -> u64 {
+    let embedded = parse_catalog(EMBEDDED).map(|(r, _)| r).unwrap_or(0);
+    let cached = std::fs::read_to_string(crate::library::catalog_path())
+        .ok()
+        .and_then(|t| parse_catalog(&t).ok())
+        .map(|(r, _)| r)
+        .unwrap_or(0);
+    embedded.max(cached)
 }
 
 /// Lista da lista + aprendidos (um aprendido com o mesmo nome toma o lugar).

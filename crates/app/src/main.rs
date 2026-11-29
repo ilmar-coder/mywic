@@ -226,9 +226,7 @@ impl App {
             selected: None,
         };
         app.refresh_library();
-        if server::configured() {
-            app.sync_library(true);
-        }
+        app.sync_library(true); // lista de modelos (e o banco, se houver servidor)
         app
     }
 
@@ -850,29 +848,40 @@ impl App {
         self.models = all_models();
     }
 
+    /// Baixa a lista oficial de modelos do GitHub e, com servidor, sincroniza o banco.
     fn sync_library(&mut self, quiet: bool) {
-        if !server::configured() {
-            if !quiet {
-                self.choose_server();
-            }
-            return;
-        }
+        let with_server = server::configured();
         self.spawn(
-            "Atualizando o banco",
-            move |_, _| Ok(server::sync().map_err(|e| e.to_string())),
-            move |app, r: std::result::Result<(usize, usize, Vec<String>), String>| {
+            "Atualizando os modelos",
+            move |_, _| {
+                let catalog = server::update_catalog().map_err(|e| e.to_string());
+                let bank = if with_server { Some(server::sync().map_err(|e| e.to_string())) } else { None };
+                Ok((catalog, bank))
+            },
+            move |app, (catalog, bank)| {
                 app.refresh_library();
-                match r {
-                    Ok((sent, total, new)) => {
-                        app.status = format!(
-                            "Banco atualizado: {total} modelo(s) no servidor{}{}.",
-                            if sent > 0 { format!(", {sent} enviado(s)") } else { String::new() },
-                            if new.is_empty() { String::new() } else { format!(", novos: {}", new.join(", ")) }
-                        )
-                    }
-                    // ao abrir: sem janela de erro se estiver sem internet
-                    Err(e) if quiet => app.status = format!("Banco não atualizado: {e}"),
-                    Err(e) => app.error(e),
+                let mut parts = Vec::new();
+                let mut errors = Vec::new();
+                match catalog {
+                    Ok((rev, total, new)) => parts.push(format!(
+                        "lista de modelos: {total} modelos (revisão {rev}){}",
+                        if new.is_empty() { String::new() } else { format!(", novos: {}", new.join(", ")) }
+                    )),
+                    Err(e) => errors.push(format!("lista de modelos: {e}")),
+                }
+                match bank {
+                    Some(Ok((sent, total, new))) => parts.push(format!(
+                        "banco do servidor: {total} aprendido(s){}{}",
+                        if sent > 0 { format!(", {sent} enviado(s)") } else { String::new() },
+                        if new.is_empty() { String::new() } else { format!(", novos: {}", new.join(", ")) }
+                    )),
+                    Some(Err(e)) => errors.push(format!("banco do servidor: {e}")),
+                    None => {}
+                }
+                app.status = if parts.is_empty() { "Não atualizado.".into() } else { format!("Atualizado: {}.", parts.join("; ")) };
+                // ao abrir: sem janela de erro se estiver sem internet
+                if !errors.is_empty() && !quiet {
+                    app.error(errors.join("\n"));
                 }
             },
         );
@@ -976,7 +985,7 @@ impl App {
             (Tab::Waste, Icon::Drop, "Almofada de tinta"),
             (Tab::Maintenance, Icon::Wrench, "Manutenção"),
             (Tab::Eeprom, Icon::Chip, "EEPROM"),
-            (Tab::Library, Icon::Database, "Modelos aprendidos"),
+            (Tab::Library, Icon::Database, "Modelos"),
         ] {
             if nav_item(ui, icon, label, self.tab == tab).clicked() {
                 self.tab = tab;
@@ -1332,9 +1341,24 @@ impl App {
     }
 
     fn tab_library(&mut self, ui: &mut egui::Ui) {
-        page_header(ui, Icon::Database, "Modelos aprendidos", "Modelos ensinados pelo log do WICReset, divididos com as outras máquinas.");
+        page_header(ui, Icon::Database, "Modelos", "A lista de impressoras que o EcoReset conhece e os modelos aprendidos.");
         let (url, token) = server::settings();
         let busy = self.busy.is_some();
+        card(ui, |ui| {
+            ui.horizontal(|ui| {
+                let (r, _) = ui.allocate_exact_size(Vec2::splat(20.0), egui::Sense::hover());
+                paint_icon(ui.painter(), r, Icon::Printer, ACCENT);
+                ui.label(RichText::new("Lista oficial").strong());
+                pill(ui, &format!("revisão {}", ecoreset_core::models::catalog_revision()), BLUE);
+            });
+            let official = ecoreset_core::models::builtin();
+            let names: usize = official.iter().map(|m| 1 + m.aliases.len()).sum();
+            ui.label(RichText::new(format!(
+                "{} modelos ({names} nomes de impressora, contando os apelidos). O Atualizar baixa a lista mais nova do GitHub: quando um modelo novo é incluído, ele aparece aqui sem instalar outra versão.",
+                official.len()
+            )).color(MUTED));
+        });
+        ui.add_space(8.0);
         card(ui, |ui| {
             ui.horizontal(|ui| {
                 let (r, _) = ui.allocate_exact_size(Vec2::splat(20.0), egui::Sense::hover());

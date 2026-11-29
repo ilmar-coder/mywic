@@ -75,6 +75,11 @@ pub fn db_path() -> PathBuf {
     folder().join(DB_NAME)
 }
 
+/// Cópia local da lista oficial de modelos baixada do GitHub.
+pub fn catalog_path() -> PathBuf {
+    folder().join("modelos-oficiais.json")
+}
+
 /// Entradas cruas do banco (formato JSON do servidor).
 pub fn load_raw(path: &PathBuf) -> Result<Map<String, Value>> {
     let bytes = match std::fs::read(path) {

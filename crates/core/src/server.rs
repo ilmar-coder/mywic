@@ -92,6 +92,30 @@ fn model_path(name: &str) -> String {
     format!("/api/ecoreset/models/{encoded}")
 }
 
+/// Baixa a lista oficial de modelos do GitHub. Devolve (revisão, total, novos):
+/// só grava se for mais nova que a que está em uso.
+pub fn update_catalog() -> Result<(u64, usize, Vec<String>)> {
+    let mut resp = agent()
+        .get(crate::models::CATALOG_URL)
+        .call()
+        .map_err(|e| Error::new(format!("sem conexão para baixar a lista de modelos ({e})")))?;
+    if resp.status() != 200 {
+        bail!("a lista de modelos não foi encontrada ({})", resp.status().as_u16());
+    }
+    let text = resp.body_mut().read_to_string().map_err(|e| Error::new(format!("lista de modelos: {e}")))?;
+    let (rev, models) = crate::models::parse_catalog(&text)?;
+    let current = crate::models::builtin();
+    let new: Vec<String> = models.iter().filter(|m| !current.iter().any(|c| c.name == m.name)).map(|m| m.name.clone()).collect();
+    if rev > crate::models::catalog_revision() {
+        let path = library::catalog_path();
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        std::fs::write(&path, text)?;
+    }
+    Ok((rev, models.len(), new))
+}
+
 pub fn fetch() -> Result<Map<String, Value>> {
     Ok(request("GET", "/api/ecoreset/models", None)?["modelos"].as_object().cloned().unwrap_or_default())
 }

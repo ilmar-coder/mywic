@@ -15,7 +15,6 @@ pub mod keyfinder;
 pub mod library;
 pub mod maintenance;
 pub mod models;
-mod models_data;
 pub mod printer;
 pub mod server;
 pub mod snapshot;

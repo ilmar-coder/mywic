@@ -3,7 +3,7 @@ mod common;
 use std::sync::atomic::AtomicBool;
 
 use common::FakePrinter;
-use ecoreset_core::models::{builtin, find_model};
+use ecoreset_core::models::{builtin, by_name, find_model};
 use ecoreset_core::printer::{Backup, frame_oid, load_image, parse_status, read_frame, shift_key, waste_percent, write_frame};
 use ecoreset_core::{keyfinder, snapshot, snmp};
 
@@ -50,7 +50,7 @@ fn find_model_and_consistency() {
     assert_eq!(find_model("EPSON L3250 Series", &m).unwrap().name, "ET-2812");
     assert_eq!(find_model("L4260 Series", &m).unwrap().name, "L4260");
     assert!(find_model("EPSON L31500", &m).is_none());
-    assert_eq!(m.len(), 15);
+    assert!(m.len() >= 43, "lista oficial com pelo menos 43 modelos");
     assert!(m.iter().all(|x| x.main_waste.is_some()));
 }
 
@@ -70,13 +70,13 @@ fn detect_levels_and_device_id() {
 fn reset_writes_plan_backup_and_restore() {
     let fake = FakePrinter::l3150();
     let mut p = fake.serve_snmp();
-    p.set_model(&builtin()[1]);
+    p.set_model(&by_name("L3150", &builtin()).unwrap().clone());
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("b.json");
     p.reset_waste(Some(path.to_str().unwrap())).unwrap();
     let backup = Backup::load(path.to_str().unwrap()).unwrap();
     assert!(backup.eeprom.contains(&(48, 0x10)));
-    for (a, v) in &builtin()[1].raw_waste_reset {
+    for (a, v) in &by_name("L3150", &builtin()).unwrap().raw_waste_reset.clone() {
         assert_eq!(fake.ee(*a), *v);
     }
     assert_eq!(p.waste_levels().unwrap()[0].1, 0.0);
@@ -88,9 +88,9 @@ fn reset_writes_plan_backup_and_restore() {
 fn wrong_key_and_locked_firmware() {
     let fake = FakePrinter::l3150();
     let mut p = fake.serve_snmp();
-    p.set_model(&builtin()[0]); // L4160: chave errada para esta impressora
+    p.set_model(&by_name("L4160", &builtin()).unwrap().clone()); // L4160: chave errada para esta impressora
     assert!(p.read_eeprom(48).is_err());
-    p.set_model(&builtin()[1]);
+    p.set_model(&by_name("L3150", &builtin()).unwrap().clone());
     fake.set(|s| s.locked = "write");
     assert!(p.write_eeprom(48, 0, true).unwrap_err().message.contains("recusou a gravação"));
 }
@@ -158,7 +158,7 @@ fn json_image_plan_protects_serial_and_mac() {
 fn snapshot_take_compare_and_suggest() {
     let fake = FakePrinter::l3150();
     let mut p = fake.serve_snmp();
-    p.set_model(&builtin()[1]);
+    p.set_model(&by_name("L3150", &builtin()).unwrap().clone());
     let before = snapshot::take(&mut p, 0, 63, "antes", &mut |_, _| {}).unwrap();
     assert_eq!(before.eeprom.len(), 64);
     fake.set(|s| {

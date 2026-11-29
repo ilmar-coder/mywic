@@ -119,7 +119,13 @@ fn counter_pairs(addresses: &[u16]) -> Vec<Vec<u16>> {
 /// Modelo da lista cujo reset grava os mesmos endereços: (modelo, mesmas_chaves).
 /// Vários modelos dividem os endereços com divisores diferentes, então só um com
 /// as mesmas chaves é tomado como igual.
-fn similar_model<'a>(addresses: &[u16], rk: [u8; 2], wk: [u8; 8], models: &'a [Model]) -> (Option<&'a Model>, bool) {
+fn similar_model<'a>(name: &str, addresses: &[u16], rk: [u8; 2], wk: [u8; 8], models: &'a [Model]) -> (Option<&'a Model>, bool) {
+    // o próprio modelo do log, se já estiver na lista com as mesmas chaves, vale primeiro
+    if let Some(m) = crate::models::find_model(name, models).filter(|m| m.learned.is_none()) {
+        if m.read_key == rk && m.write_key == wk {
+            return (Some(m), true);
+        }
+    }
     let mut wanted: Vec<u16> = addresses.iter().copied().filter(|a| *a < 0x100).collect();
     wanted.sort();
     let mut found = None;
@@ -196,10 +202,11 @@ pub fn learn(text: &str, name: Option<&str>, percent: f64, models: &[Model]) -> 
         waste_reset_commit: Vec::new(),
         may_be_locked: false,
         learned: Some(Learned { from: "log do WICReset".into(), ..Default::default() }),
+        note: String::new(),
     };
     let mut warnings = Vec::new();
     let addresses: Vec<u16> = reset.iter().map(|(a, _)| *a).collect();
-    let (similar, same_keys) = similar_model(&addresses, rk, wk, models);
+    let (similar, same_keys) = similar_model(&m.name, &addresses, rk, wk, models);
     if let Some(base) = similar {
         m.serial_number = base.serial_number;
         m.waste_reset_commit = base.waste_reset_commit.clone();
