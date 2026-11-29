@@ -48,8 +48,9 @@ fn find_model_and_consistency() {
     assert_eq!(find_model("EPSON L4150 Series", &m).unwrap().name, "L4160");
     assert_eq!(find_model("EPSON L395 Series", &m).unwrap().name, "ET-2600");
     assert_eq!(find_model("EPSON L3250 Series", &m).unwrap().name, "ET-2812");
+    assert_eq!(find_model("L4260 Series", &m).unwrap().name, "L4260");
     assert!(find_model("EPSON L31500", &m).is_none());
-    assert_eq!(m.len(), 14);
+    assert_eq!(m.len(), 15);
     assert!(m.iter().all(|x| x.main_waste.is_some()));
 }
 

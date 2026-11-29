@@ -1,4 +1,5 @@
-// Gerado a partir das tabelas da versão Python (tag python-final). Não editar à mão.
+// Gerado a partir das tabelas da versão Python (tag python-final); modelos novos
+// acrescentados à mão no fim, com a origem de cada dado no comentário.
 
 use crate::models::{Counter, Model};
 
@@ -198,6 +199,25 @@ pub fn builtin() -> Vec<Model> {
             raw_waste_reset: vec![(48, 0), (49, 0), (47, 0), (52, 0), (53, 0), (54, 94), (50, 0), (51, 0), (55, 94), (28, 0)],
             waste_reset_commit: vec![],
             may_be_locked: false,
+            learned: None,
+        },
+        Model {
+            // L4260: conferido numa unidade real pelo cabo USB (nov/2026). Chave de leitura
+            // achada pela busca (74,54, como a L3250) e de gravação pelo teste das conhecidas
+            // (Arantifo, como a L4160). Endereços da família L3250; com a impressora em erro
+            // de almofada cheia, o contador principal deu 10913 = 100% com o divisor da L4160.
+            // Divisores do sem margem e do terceiro contador são estimados.
+            name: "L4260".into(),
+            aliases: vec!["L4266".into(), "L4268".into()],
+            read_key: [74, 54],
+            write_key: *b"Arantifo",
+            serial_number: Some((1604, 1614)),
+            main_waste: Some(Counter { oids: vec![48, 49, 47], divider: 109.13 }),
+            borderless_waste: Some(Counter { oids: vec![50, 51, 47], divider: 16.31 }),
+            third_waste: Some(Counter { oids: vec![252, 253, 254], divider: 13.0 }),
+            raw_waste_reset: vec![(48, 0), (49, 0), (47, 0), (52, 0), (53, 0), (54, 94), (50, 0), (51, 0), (55, 94), (28, 0), (252, 0), (253, 0), (254, 0), (255, 94)],
+            waste_reset_commit: vec![(256, 254)],
+            may_be_locked: true,
             learned: None,
         },
     ]
